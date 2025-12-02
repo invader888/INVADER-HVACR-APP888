@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HVACR STUDY APP – V12.5.3 CREATOR HUD</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="matrix-canvas"></canvas>
+
+  <div id="ui-root">
+    <header class="top-bar">
+      <div id="app-title" class="app-title">HVACR STUDY APP</div>
+      <div class="app-subtitle">CORE • LEVEL 1 • LEVEL 2 • LEVEL 3</div>
+      <div class="powered-line">POWERED BY INVADeR GiR 👁️‍🗨️🛸</div>
+    </header>
+
+    <main class="main-panel">
+      <section class="loader-section">
+        <div class="neon-eyes">
+          <div class="eye eye-left"></div>
+          <div class="eye eye-right"></div>
+        </div>
+        <div class="status-text">LOADING INVADeR SYSTEMs…</div>
+      </section>
+
+      <section class="dashboard">
+        <h2>Empire Dashboard</h2>
+        <p class="xp-line">XP: 0 • Rank: Apprentice</p>
+
+        <div class="card core-card">
+          <h3>CORE – Math / Rigging / Prints</h3>
+          <p>Master the basics before advancing to Level 1–3.</p>
+          <div class="card-actions">
+            <button class="btn" onclick="showStub('core-exam')">Core Exam Mode</button>
+            <button class="btn" onclick="showStub('core-flashcards')">Core Flashcards</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>LEVEL 1 – Framework Ready</h3>
+          <p>Book-based modules from your Level 1 text will plug in here.</p>
+        </div>
+
+        <div class="card">
+          <h3>LEVEL 2 – Framework Ready</h3>
+          <p>Advanced troubleshooting, systems, and performance.</p>
+        </div>
+
+        <div class="card">
+          <h3>LEVEL 3 – Framework Ready</h3>
+          <p>Empire-tier mastery reserved for KING GRUICI.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom-bar">
+      <div class="version-line">INVADeR EMPIRE V12.5.3 — CREATOR HUD EDITION</div>
+    </footer>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="modal-title">Module Placeholder</h3>
+      <p id="modal-body">
+        This build includes the Creator HUD. Triple-tap the Irken eyes to open the
+        hidden control panel. Hold anywhere for 5 seconds to shut it down.
+      </p>
+      <button class="btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <!-- Creator HUD / Dev Console -->
+  <div id="dev-console" class="dev-console hidden">
+    <div class="dev-header">
+      <span>CREATOR HUD • INVADeR CONTROL CORE</span>
+      <span class="dev-sub">Triple-tap eyes to open • Hold 5s to close</span>
+    </div>
+    <div class="dev-body">
+      <div class="dev-group">
+        <h4>Matrix Control</h4>
+        <label>Rain Speed
+          <input id="speed-slider" type="range" min="0.3" max="1.6" step="0.05" value="0.8">
+        </label>
+        <label>Density
+          <input id="density-slider" type="range" min="1.0" max="3.0" step="0.1" value="2.2">
+        </label>
+        <label>Fade
+          <input id="fade-slider" type="range" min="0.05" max="0.3" step="0.01" value="0.12">
+        </label>
+      </div>
+      <div class="dev-group">
+        <h4>Eye Core</h4>
+        <label>Pulse Intensity
+          <input id="pulse-slider" type="range" min="0.0" max="0.5" step="0.05" value="0.25">
+        </label>
+        <label>Brightness
+          <input id="eye-alpha-slider" type="range" min="0.2" max="1.0" step="0.05" value="0.8">
+        </label>
+        <button class="dev-btn" id="toggle-eyes-btn">Toggle Eyes On/Off</button>
+      </div>
+      <div class="dev-group">
+        <h4>Modes</h4>
+        <div class="mode-row">
+          <button class="dev-btn" data-mode="empire">Empire Mode</button>
+          <button class="dev-btn" data-mode="stealth">Stealth</button>
+          <button class="dev-btn" data-mode="overload">Overload</button>
+        </div>
+        <button class="dev-btn dev-btn-secondary" id="reset-btn">Reset Defaults</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="matrix.js"></script>
+  <script src="dev-console.js"></script>
+  <script src="sw-register.js"></script>
+</body>
+</html>

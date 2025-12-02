@@ -1,0 +1,356 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: #e0ffe0;
+}
+
+#matrix-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  display: block;
+}
+
+#ui-root {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 12px 20px;
+  pointer-events: none;
+}
+
+.top-bar, .bottom-bar {
+  text-align: center;
+  pointer-events: auto;
+}
+
+.app-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #47ff73;
+  text-shadow: 0 0 12px rgba(71, 255, 115, 0.9);
+}
+
+.app-subtitle {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: #ff6af5;
+}
+
+.powered-line {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: #999;
+}
+
+.main-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 16px;
+  margin-top: 12px;
+  pointer-events: auto;
+}
+
+.loader-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.neon-eyes {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 8px;
+}
+
+.eye {
+  width: 52px;
+  height: 36px;
+  border-radius: 50px / 36px;
+  background: radial-gradient(circle at 30% 30%, #ffefef, #ff0033 40%, #660011 75%, #000 100%);
+  box-shadow:
+    0 0 18px rgba(255, 0, 64, 0.9),
+    0 0 40px rgba(255, 0, 64, 0.8);
+  animation: eyePulse 2.4s ease-in-out infinite;
+}
+
+.eye-left {
+  transform: rotate(-4deg);
+}
+
+.eye-right {
+  transform: rotate(4deg);
+}
+
+.status-text {
+  font-size: 0.9rem;
+  color: #ff6af5;
+  letter-spacing: 0.18em;
+}
+
+@keyframes eyePulse {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.08) translateY(-2px); }
+}
+
+.dashboard {
+  background: rgba(10, 0, 26, 0.78);
+  border-radius: 16px;
+  padding: 12px;
+  border: 1px solid rgba(180, 0, 255, 0.55);
+  box-shadow:
+    0 0 20px rgba(180, 0, 255, 0.4),
+    0 0 40px rgba(10, 255, 140, 0.25);
+}
+
+.dashboard h2 {
+  font-size: 1.2rem;
+  margin-bottom: 2px;
+  color: #7dffb7;
+}
+
+.xp-line {
+  font-size: 0.8rem;
+  color: #9af0ff;
+  margin-bottom: 10px;
+}
+
+.card {
+  background: rgba(0, 0, 0, 0.78);
+  border-radius: 12px;
+  padding: 10px 11px;
+  margin-top: 8px;
+  border: 1px solid rgba(120, 255, 210, 0.45);
+}
+
+.core-card {
+  border-color: rgba(120, 255, 120, 0.8);
+  box-shadow: 0 0 14px rgba(120, 255, 120, 0.5);
+}
+
+.card h3 {
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+  color: #f2ffb3;
+}
+
+.card p {
+  font-size: 0.8rem;
+  color: #d0e8ff;
+}
+
+.card-actions {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: radial-gradient(circle at 30% 20%, #00ff9d, #00bcd4);
+  color: #02020a;
+  box-shadow:
+    0 0 12px rgba(0, 255, 157, 0.7),
+    0 0 24px rgba(0, 188, 212, 0.6);
+  cursor: pointer;
+}
+
+.btn:active {
+  transform: scale(0.96);
+  box-shadow:
+    0 0 6px rgba(0, 255, 157, 0.7),
+    0 0 14px rgba(0, 188, 212, 0.6);
+}
+
+.bottom-bar {
+  margin-top: 8px;
+}
+
+.version-line {
+  font-size: 0.7rem;
+  color: #888;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #050010;
+  border-radius: 16px;
+  padding: 16px 14px;
+  width: min(420px, 92vw);
+  border: 1px solid rgba(160, 255, 220, 0.65);
+  box-shadow:
+    0 0 24px rgba(160, 255, 220, 0.5),
+    0 0 50px rgba(0, 255, 157, 0.4);
+}
+
+.modal-content h3 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.modal-content p {
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  color: #e2f8ff;
+}
+
+/* Creator HUD styles */
+.dev-console {
+  position: fixed;
+  z-index: 5;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(420px, 94vw);
+  background: rgba(0, 0, 0, 0.82);
+  border-radius: 16px;
+  border: 1px solid rgba(0, 255, 157, 0.7);
+  box-shadow:
+    0 0 24px rgba(0, 255, 157, 0.6),
+    0 0 55px rgba(0, 255, 157, 0.4);
+  backdrop-filter: blur(10px);
+  color: #b9ffe6;
+  pointer-events: auto;
+}
+
+.dev-console.hidden {
+  display: none;
+}
+
+.dev-header {
+  padding: 10px 14px 4px;
+  border-bottom: 1px solid rgba(0, 255, 157, 0.35);
+}
+
+.dev-header span:first-child {
+  display: block;
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7dffb7;
+}
+
+.dev-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.7rem;
+  color: #7df7ff;
+}
+
+.dev-body {
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dev-group h4 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+  color: #9dffe2;
+}
+
+.dev-group label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.72rem;
+  margin-bottom: 4px;
+}
+
+.dev-group input[type="range"] {
+  width: 100%;
+}
+
+.dev-btn {
+  border: 1px solid rgba(0, 255, 157, 0.7);
+  background: rgba(0, 0, 0, 0.8);
+  color: #9dffe2;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-top: 4px;
+  cursor: pointer;
+}
+
+.dev-btn-secondary {
+  border-color: rgba(180, 255, 255, 0.6);
+  color: #e0faff;
+}
+
+.mode-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Distortion flicker effect */
+.glitch-open, .glitch-close {
+  animation-duration: 0.16s;
+  animation-timing-function: linear;
+}
+
+.glitch-open {
+  animation-name: glitchOpen;
+}
+
+.glitch-close {
+  animation-name: glitchClose;
+}
+
+@keyframes glitchOpen {
+  0% { transform: translate(0,0); filter: hue-rotate(0deg); }
+  25% { transform: translate(-2px, 1px); }
+  50% { transform: translate(2px, -1px); }
+  75% { transform: translate(-1px, 2px); }
+  100% { transform: translate(0,0); filter: hue-rotate(0deg); }
+}
+
+@keyframes glitchClose {
+  0% { transform: translate(0,0); opacity: 1; }
+  50% { transform: translate(0,-2px); opacity: 0.7; }
+  100% { transform: translate(0,0); opacity: 1; }
+}
